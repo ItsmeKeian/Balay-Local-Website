@@ -1,0 +1,10 @@
+.gradient-custom {
+  /* Fallback color */
+  background: khaki;
+
+  /* For Safari 5.1 to 6.0 */
+  background: -webkit-linear-gradient(to right, brown, #8b4513);
+
+  /* Standard syntax */
+  background: linear-gradient(to right, #F2F0DF, black);
+}

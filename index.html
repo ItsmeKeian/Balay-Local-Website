@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="style.css">
+<title>Balay-Balay Lokal</title>
+<style>
+  
+  html {
+    
+    scroll-behavior: smooth;
+  }
+ 
+  section {
+    padding: 3rem 1rem;
+     scroll-margin-top: 80px; /* Adjust based on your navbar height */
+  padding: 2rem 1rem;
+  }
+  #home { background-color: #fff8e1; }       /* Light khaki */
+  #products { background-color: #f3ede3; }   /* Lighter brown */
+  #about { background-color: #f9f1d1; }      /* Light beige */
+  #contact { background-color: #f3e5ab; }    /* Muted khaki */
+  #cart { background-color: #ede0d4; }       /* Very light brown */
+
+</style>
+</head>
+<body>
+<header>
+  <h1>Balay-Balay Lokal</h1>
+  <nav>
+    <a href="#home" class="nav-link active" data-target="home">Home</a>
+    <a href="#products" class="nav-link" data-target="products">Products</a>
+    <a href="#about" class="nav-link" data-target="about">About Us</a>
+    <a href="#contact" class="nav-link" data-target="contact">Contact</a>
+    <a href="#cart" class="nav-link" data-target="cart">Cart (<span id="cart-count">0</span>)</a>
+    <a href="login.html">Login</a>
+  </nav>
+</header>
+<main>
+  <!-- Home Page -->
+  <section id="home" class="page active">
+    <h2>Welcome to Balay-Balay Lokal – Your go-to for proudly local products!</h2>
+    <div class="slideshow" aria-label="Featured products slideshow">
+      <!-- slides inserted by JS -->
+    </div>
+    <button class="btn-primary" id="shop-now-btn">Shop Now</button>
+  </section>
+
+  <!-- Products Page -->
+  <section id="products" class="page" aria-label="Products">
+    <h2>Our Products</h2>
+    <div class="categories" role="tablist" aria-label="Product categories">
+      <!-- categories buttons inserted by JS -->
+    </div>
+    <div class="product-grid" aria-live="polite">
+      <!-- product cards inserted by JS -->
+    </div>
+  </section>
+
+  <!-- About Us Page -->
+  <section id="about" class="page">
+    <h2>About Us</h2>
+    <section>
+      <h3>Our Story</h3>
+      <p>
+        The Balay-Balay Lokal community is a proud group of local artisans, farmers, and craftsmen dedicated to showcasing the rich talents of our region. Each product embodies our heritage, culture, and love for our community.
+      </p>
+    </section>
+    <section>
+      <h3>Mission and Vision</h3>
+      <p>
+        To empower local producers by bringing their authentic and sustainable products to the homes of our customers, fostering pride and economic growth within our community.
+      </p>
+    </section>
+    <section>
+      <h3>Local Impact</h3>
+      <p>
+        By choosing Balay-Balay Lokal, you support farmers, artisans, and weavers directly, ensuring fair trade and continuous development to keep our culture thriving.
+      </p>
+    </section>
+  </section>
+
+  <!-- Contact Page -->
+  <section id="contact" class="page">
+    <h2>Contact Us</h2>
+    <div class="contact-info" aria-label="Contact Information">
+      <p><strong>Email:</strong> <a href="mailto:contact@balaybalaylokal.com">contact@balaybalaylokal.com</a></p>
+      <p><strong>Phone:</strong> <a href="tel:+639171234567">+63 917 123 4567</a></p>
+      <p><strong>Facebook:</strong> <a href="https://facebook.com/balaybalaylokal" target="_blank" rel="noopener noreferrer">facebook.com/balaybalaylokal</a></p>
+      <p><strong>Instagram:</strong> <a href="https://instagram.com/balaybalaylokal" target="_blank" rel="noopener noreferrer">instagram.com/balaybalaylokal</a></p>
+    </div>
+    <form class="contact-form" aria-label="Contact form">
+      <label for="contact-name">Fullname:</label>
+      <input type="text" id="contact-name" name="contact-name" required autocomplete="name" />
+       <label for="contact-name">Phone No.:</label>
+      <input type="text" id="contact-name" name="contact-name" required autocomplete="name" />
+      <label for="contact-email">Email:</label>
+      <input type="email" id="contact-email" name="contact-email" required autocomplete="email" />
+       <label for="contact-name">Address:</label>
+      <input type="text" id="contact-name" name="contact-name" required autocomplete="name" />
+      <label for="contact-message">Message:</label>
+      <textarea id="contact-message" name="contact-message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Cart & Checkout Page -->
+  <section id="cart" class="page">
+  <h2>Your Cart</h2>
+  <table aria-label="Shopping cart">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Remove</th>
+      </tr>
+    </thead>
+    <tbody id="cart-items">
+      <!-- cart items inserted by JS -->
+    </tbody>
+    <tfoot>
+      <tr class="total-row">
+        <td colspan="4" style="text-align:right;">Total:</td>
+        <td colspan="2" id="cart-total">₱0.00</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <form class="contact-form" aria-label="Contact form">
+    <label for="fullname">Fullname:</label>
+    <input type="text" id="fullname" name="contact-name" />
+    
+    <label for="address">Address:</label>
+    <input type="text" id="address" name="contact-address" />
+    
+    <label for="phone">Phone No:</label>
+    <input type="text" id="phone" name="contact-phone" />
+    
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="contact-email" />
+  </form>
+
+  <div id="payment-options">
+    <label>Choose Payment Method:</label>
+    <label><input id="cod" type="radio" name="payment" value="cod" checked /> Cash on Delivery</label>
+    <label><input id="gcash" type="radio" name="payment" value="gcash" /> GCash</label>
+  </div>
+
+  <button class="btn-checkout" id="checkout-btn" disabled>Checkout</button>
+</section>
+
+</main>
+<footer>
+  &copy; 2024 Balay-Balay Lokal. Proudly supporting local communities.
+</footer>
+ <script src="script.js"></script>
+ <script src="https://code.jquery.com/jquery-3.6.0.js"></script>
+    <!-- Jquery UI -->
+    <script src="https://code.jquery.com/ui/1.13.0/jquery-ui.js"></script>
+<script>
+
+$("#checkout-btn").click(function (event) {
+  event.preventDefault();
+
+  const fullName = $("#fullname").val().trim();
+  const address = $("#address").val().trim();
+  const phone = $("#phone").val().trim();
+  const email = $("#email").val().trim();
+  const payment = $("input[name='payment']:checked").val();
+
+  const rows = $("#cart-items tr");
+  const items = [];
+
+  rows.each(function () {
+    const $cells = $(this).find("td");
+
+    const name = $cells.eq(1).text().trim(); // Product name
+    const price = $cells.eq(2).text().replace("₱", "").trim(); // Price
+    const quantity = $cells.eq(3).find("input").val().trim();  // Quantity
+    const subtotal = $cells.eq(4).text().replace("₱", "").trim(); // Subtotal
+
+    items.push({ name, price, quantity, subtotal });
+  });
+
+  if (!fullName || !address || !phone || !email || items.length === 0) {
+    alert("Please complete all fields and add at least one item.");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append("fullname", fullName);
+  formData.append("address", address);
+  formData.append("phone", phone);
+  formData.append("email", email);
+  formData.append("payment", payment);
+  formData.append("items", JSON.stringify(items));
+
+  $.ajax({
+    type: "POST",
+    url: "php/save_order.php",
+    data: formData,
+    processData: false,
+    contentType: false,
+    success: function (response) {
+      try {
+        const result = JSON.parse(response);
+        if (result.status == 1) {
+          alert("Order saved successfully!");
+          $("#fullname, #address, #phone, #email").val("");
+          $("#cart-items").empty();
+          $("#cart-total").text("₱0.00");
+          localStorage.removeItem("cart");
+          $("#checkout-btn").prop("disabled", true);
+        } else {
+          alert("Failed to save order: " + result.message);
+        }
+      } catch (e) {
+        console.error("Unexpected server response:", response);
+        alert("Unexpected response from server.");
+      }
+    },
+    error: function (xhr, status, error) {
+      alert("AJAX error: " + error);
+    }
+  });
+});
+
+
+ 
+
+
+
+
+
+
+
+  document.getElementById("shop-now-btn").addEventListener("click", () => {
+    document.querySelector("#products").scrollIntoView({ behavior: "smooth" });
+  });
+
+  // Highlight nav links based on scroll position
+  const sections = document.querySelectorAll("section");
+  const navLinks = document.querySelectorAll("nav a");
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+    sections.forEach(section => {
+      const top = window.scrollY + 90;
+      if (top >= section.offsetTop && top < section.offsetTop + section.offsetHeight) {
+        current = section.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) {
+        link.classList.add("active");
+      }
+    });
+  });
+
+</script>
+</body>
+</html>
+
